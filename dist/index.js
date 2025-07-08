@@ -24105,6 +24105,7 @@ class loggerDb extends Dexie$1 {
         this.isEmit = isEmit;
         this.room = roomId
         this.serveUrl = serveUrl+'/user'
+        this.apiUrl = serveUrl;
         this.getFilterDateLogger = model/* getFilterDateLogger.bind */.z.bind(this, this.logger)
         this.updateDatabase();
 
@@ -24365,7 +24366,7 @@ class loggerDb extends Dexie$1 {
     async checkOpenOnline(){
         let isOpenOnline = false
         try{
-            const response = await fetch(this.serveUrl +`/whiteUser/checkOpenOnline?name=${this.room}`);
+            const response = await fetch(this.apiUrl +`/logdb/user/whiteUser/checkOpenOnline?name=${this.room}`);
             const data = await response.json();
             isOpenOnline = data.data
         }catch(err){
