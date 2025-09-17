@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoggerDB 开发环境</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .example {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 10px 2px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>LoggerDB 开发环境</h1>
+    
+    <p>此页面用于开发和测试 LoggerDB 库。控制台会显示日志信息。</p>
+    
+    <div class="example">
+        <h3>示例功能：</h3>
+        <button id="addLog">添加日志</button>
+        <button id="getLogs">获取日志</button>
+        <button id="connectOnline">连接在线分析</button>
+        <button id="checkOpenOnline">检查是否开启在线分析</button>
+        <button id="testError">报错</button>
+    </div>
+
+    <!-- 引入构建后的 LoggerDB 库 -->
+    <script src="./dist/index.js"></script>
+    
+    <!-- 示例代码 -->
+    <script>
+        // 初始化 LoggerDB
+        const db = new window.loggerDb({
+            databaseName: 'log',
+            expirationTime: 7, // 保存7天的日志
+            isEmit: true, // 在控制台打印日志
+            openRecord: false, // 暂时不开启录屏
+            openMonitor: true, // 开启错误监控
+            roomId: 'developer', // 开发环境房间ID
+            serveUrl: 'https://printcenter.kuaidizs.cn', // 服务器地址
+            serveUrl: 'http://127.0.0.1:7001', // 服务器地址
+        });
+        
+        console.log('LoggerDB 初始化成功');
+        window.logDb  = db;
+        let i = 0;
+        // 添加日志按钮
+        document.getElementById('addLog').addEventListener('click', function() {
+            const randomLog = `这是一条测试日志 - ${i++}`;
+            db.log('info', randomLog).then(result => {
+                console.log('日志添加成功，ID:', result);
+                // alert('日志添加成功');
+            }).catch(err => {
+                console.error('日志添加失败:', err);
+            });
+        });
+        
+        // 获取日志按钮
+        document.getElementById('getLogs').addEventListener('click', function() {
+            db.get().then(logs => {
+                console.log('获取到日志:', logs);
+                alert(`获取到 ${logs.length} 条日志，详情请查看控制台`);
+            }).catch(err => {
+                console.error('获取日志失败:', err);
+            });
+        });
+        
+        // 连接在线分析按钮
+        document.getElementById('connectOnline').addEventListener('click', function() {
+            db.openOnline();
+        });
+        
+        // 检查是否开启在线分析按钮
+        document.getElementById('checkOpenOnline').addEventListener('click', function() {
+            db.checkOpenOnline().then(isOpen => {
+                alert(`是否开启在线分析: ${isOpen ? '是' : '否'}`);
+            }).catch(err => {
+                console.error('检查失败:', err);
+            });
+        });
+        document.getElementById('testError').addEventListener('click', function() {
+            nonExistentFunction();
+        });
+        
+    </script>
+</body>
+</html>
