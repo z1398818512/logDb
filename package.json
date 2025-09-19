@@ -6,12 +6,14 @@
   "scripts": {
     "build": "webpack --config webpack.config.js",
     "pub": "npm publish --registry https://registry.npmjs.org/",
-    "pub-kdzs": "npm publish --registry http://npmjs.kuaidizs.cn/"
+    "pub-kdzs": "npm publish --registry http://npmjs.kuaidizs.cn/",
+    "start": "http-server"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
     "dexie": "^3.2.0",
+    "http-server": "^14.1.1",
     "pako": "^2.1.0",
     "rrweb": "^1.1.2",
     "socket.io-client": "^2.4.0",

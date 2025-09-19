@@ -68,10 +68,9 @@
     <script>
         // 初始化 LoggerDB
         const db = new window.loggerDb({
-            databaseName: 'log',
             expirationTime: 7, // 保存7天的日志
             isEmit: true, // 在控制台打印日志
-            openRecord: false, // 暂时不开启录屏
+            openRecord: true, // 暂时不开启录屏
             openMonitor: true, // 开启错误监控
             roomId: 'developer', // 开发环境房间ID
             serveUrl: 'https://printcenter.kuaidizs.cn', // 服务器地址
